@@ -1,0 +1,8 @@
+CompileFlags:
+    Add:
+        - -Ic:\avr8-gnu-toolchain-win32_x86_64\lib\gcc\avr\7.3.0\include
+        - -Ic:\avr8-gnu-toolchain-win32_x86_64\lib\gcc\avr\7.3.0\include-fixed
+        - -Ic:\avr8-gnu-toolchain-win32_x86_64\avr\include
+    Remove: []
+    CompilationDatabase: ./build/Debug
+    Compiler: C:\avr8-gnu-toolchain-win32_x86_64\bin\avr-gcc.exe

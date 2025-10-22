@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "interrupt.h": "c",
+        "usart_driver.h": "c"
+    },
+    "makefile.configureOnOpen": false
+}

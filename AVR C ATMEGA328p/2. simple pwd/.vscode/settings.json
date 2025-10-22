@@ -1,0 +1,8 @@
+{
+    "makefile.configureOnOpen": false,
+    "files.associations": {
+        "interrupt.h": "c",
+        "io.h": "c",
+        "delay.h": "c"
+    }
+}

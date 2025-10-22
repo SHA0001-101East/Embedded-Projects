@@ -1,0 +1,111 @@
+{
+  "name": "avr_atmega128_rtos-quickstart",
+  "type": "ANY-GCC",
+  "dependenceList": [],
+  "srcDirs": [
+    "src",
+    "rtos9"
+  ],
+  "virtualFolder": {
+    "name": "<virtual_root>",
+    "files": [],
+    "folders": []
+  },
+  "outDir": "build",
+  "deviceName": null,
+  "packDir": null,
+  "miscInfo": {
+    "uid": "374096468d403501da3e1967c94d508f"
+  },
+  "targets": {
+    "Debug": {
+      "excludeList": [
+        "rtos9/heap_1.c",
+        "rtos9/heap_2.c",
+        "rtos9/heap_3.c",
+        "rtos9/heap_5.c"
+      ],
+      "toolchain": "ANY_GCC",
+      "compileConfig": {
+        "linkerScriptPath": "",
+        "options": "null"
+      },
+      "uploader": "Custom",
+      "uploadConfig": {
+        "bin": "",
+        "commandLine": "cat ${programFile}",
+        "eraseChipCommand": ""
+      },
+      "uploadConfigMap": {
+        "JLink": {
+          "bin": "",
+          "baseAddr": "0x08000000",
+          "cpuInfo": {
+            "vendor": "ST",
+            "cpuName": "STM32F103C8"
+          },
+          "proType": 1,
+          "speed": 8000,
+          "otherCmds": ""
+        }
+      },
+      "custom_dep": {
+        "name": "default",
+        "incList": [
+          "rtos9/include",
+          "src",
+          "rtos9/portable/gcc/atmega128"
+        ],
+        "libList": [],
+        "defineList": [
+          "F_CPU=16000000UL"
+        ]
+      },
+      "builderOptions": {
+        "ANY_GCC": {
+          "version": 2,
+          "beforeBuildTasks": [],
+          "afterBuildTasks": [
+            {
+              "name": "make hex",
+              "disable": false,
+              "abortAfterFailed": false,
+              "command": "\"${CompilerFolder}/${CompilerPrefix}objcopy\" -O ihex \"${OutDir}/${TargetName}.elf\" \"${OutDir}/${TargetName}.hex\""
+            },
+            {
+              "name": "make bin",
+              "disable": true,
+              "abortAfterFailed": false,
+              "command": "\"${CompilerFolder}/${CompilerPrefix}objcopy\" -O binary \"${OutDir}/${TargetName}.elf\" \"${OutDir}/${TargetName}.bin\""
+            }
+          ],
+          "global": {
+            "misc-control": "-mmcu=atmega128",
+            "output-debug-info": "enable"
+          },
+          "c/cpp-compiler": {
+            "one-elf-section-per-function": true,
+            "one-elf-section-per-data": true,
+            "C_FLAGS": "-Wall -gdwarf-2 -std=gnu99 -Wno-pointer-to-int-cast -O2 -funsigned-char -funsigned-bitfields -fpack-struct -fshort-enums -Wno-int-to-pointer-cast",
+            "CXX_FLAGS": "-Wall -gdwarf-2 -Wno-pointer-to-int-cast -O2 -funsigned-char -funsigned-bitfields -fpack-struct -fshort-enums -Wno-int-to-pointer-cast",
+            "language-c": "c11",
+            "language-cpp": "gnu++11",
+            "signed-char": true
+          },
+          "asm-compiler": {
+            "ASM_FLAGS": ""
+          },
+          "linker": {
+            "output-format": "elf",
+            "remove-unused-input-sections": true,
+            "linker-type": "gcc",
+            "LIB_FLAGS": "-lm",
+            "$disableOutputTask": true,
+            "LD_FLAGS": ""
+          }
+        }
+      }
+    }
+  },
+  "version": "3.6"
+}

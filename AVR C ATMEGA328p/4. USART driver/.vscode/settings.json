@@ -1,0 +1,16 @@
+{
+    "makefile.configureOnOpen": false,
+    "files.associations": {
+        "interrupt.h": "c",
+        "io.h": "c",
+        "delay.h": "c",
+        "wdt.h": "c"
+    },
+    "makefile.launchConfigurations": [
+        {
+            "cwd": "c:\\Users\\hassa\\OneDrive\\Desktop\\embedded-projects\\3. serial peripheral interface\\build",
+            "binaryPath": "c:\\Users\\hassa\\OneDrive\\Desktop\\embedded-projects\\3. serial peripheral interface\\build\\main.elf",
+            "binaryArgs": []
+        }
+    ]
+}
